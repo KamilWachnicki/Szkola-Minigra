@@ -13,13 +13,6 @@ export const tasks: Task[] = [
     code: ["const nos = {", '  kolor: "zielony",', "  swieci: true,", "};"],
     options: [
       {
-        id: "red",
-        label: '"czerwony"',
-        correct: true,
-        rage: 0,
-        reaction: "Nos czerwony! Rudolf znów jest Rudolfem, a sanie lecą prosto.",
-      },
-      {
         id: "neon",
         label: '"fioletowo-neonowy"',
         correct: false,
@@ -33,6 +26,13 @@ export const tasks: Task[] = [
         correct: false,
         rage: 20,
         reaction: "Komputer nie zna takiego koloru. Za to Mikołaj zna zażenowanie.",
+      },
+      {
+        id: "red",
+        label: '"czerwony"',
+        correct: true,
+        rage: 0,
+        reaction: "Nos czerwony! Rudolf znów jest Rudolfem, a sanie lecą prosto.",
       },
       {
         id: "404",
@@ -64,13 +64,6 @@ export const tasks: Task[] = [
     ],
     options: [
       {
-        id: "array",
-        label: "[]  (pusta lista)",
-        correct: true,
-        rage: 0,
-        reaction: "Pusta lista! Zero prezentów, ale program działa bez żadnego błędu.",
-      },
-      {
         id: "null",
         label: "null  (brak danych)",
         correct: false,
@@ -91,6 +84,13 @@ export const tasks: Task[] = [
         rage: 15,
         effect: "xmas-loop",
         reaction: "Choinka śpiewa w nieskończoność. Elfom już puszczają nerwy.",
+      },
+      {
+        id: "array",
+        label: "[]  (pusta lista)",
+        correct: true,
+        rage: 0,
+        reaction: "Pusta lista! Zero prezentów, ale program działa bez żadnego błędu.",
       },
     ],
     funFact:
@@ -187,18 +187,18 @@ export const tasks: Task[] = [
     question: "Znalazłeś tajne hasło zapisane wprost w pliku z kodem. Co robisz?",
     options: [
       {
-        id: "env",
-        label: "Przenoszę hasło do ukrytego pliku .env (poza kodem programu)",
-        correct: true,
-        rage: 0,
-        reaction: "Dokładnie! Hasła trzyma się osobno, nigdy w samym kodzie.",
-      },
-      {
         id: "group",
         label: "Wysyłam hasło na grupę klasową, żeby wszyscy mieli",
         correct: false,
         rage: 20,
         reaction: "Grupę przejęły zbuntowane renifery. Konto zablokowane!",
+      },
+      {
+        id: "env",
+        label: "Przenoszę hasło do ukrytego pliku .env (poza kodem programu)",
+        correct: true,
+        rage: 0,
+        reaction: "Dokładnie! Hasła trzyma się osobno, nigdy w samym kodzie.",
       },
       {
         id: "1234",
@@ -279,13 +279,6 @@ export const tasks: Task[] = [
     code: ["if (punktyGrzecznosci < 50) {", "  dajPrezent();", "} else {", "  dajRozge();", "}"],
     options: [
       {
-        id: "ge",
-        label: "Zmienić < na >= (prezent od 50 punktów w górę)",
-        correct: true,
-        rage: 0,
-        reaction: "Brawo! Ktoś odwrócił znak większości. Teraz grzeczni dostają prezenty.",
-      },
-      {
         id: "zero",
         label: "Zmienić < na == 0 (prezent tylko przy 0 punktów)",
         correct: false,
@@ -298,6 +291,13 @@ export const tasks: Task[] = [
         correct: false,
         rage: 20,
         reaction: "Renifery popierają, ale Mikołaj mówi, że zasady muszą być!",
+      },
+      {
+        id: "ge",
+        label: "Zmienić < na >= (prezent od 50 punktów w górę)",
+        correct: true,
+        rage: 0,
+        reaction: "Brawo! Ktoś odwrócił znak większości. Teraz grzeczni dostają prezenty.",
       },
       {
         id: "sleep",
@@ -325,18 +325,18 @@ export const tasks: Task[] = [
     ],
     options: [
       {
-        id: "zero",
-        label: "0  (programiści liczą od zera)",
-        correct: true,
-        rage: 0,
-        reaction: "Dokładnie! domy[0] to „ul. Śnieżna 1”. Pierwszy prezent dostarczony!",
-      },
-      {
         id: "one",
         label: "1  (jak w zwykłym liczeniu)",
         correct: false,
         rage: 20,
         reaction: "domy[1] to już drugi adres („ul. Choinkowa 5”)!",
+      },
+      {
+        id: "zero",
+        label: "0  (programiści liczą od zera)",
+        correct: true,
+        rage: 0,
+        reaction: "Dokładnie! domy[0] to „ul. Śnieżna 1”. Pierwszy prezent dostarczony!",
       },
       {
         id: "three",
@@ -367,10 +367,10 @@ export const tasks: Task[] = [
     codeTitle: "terminal",
     code: ["Status: 1 naprawiony plik na komputerze", "Cel: bezpiecznie wysłać poprawkę na sanie"],
     cards: [
-      { id: "add", label: "git add .  (zaznacz naprawione pliki)" },
       { id: "commit", label: 'git commit -m "naprawa"  (zapisz zmiany w historii)' },
-      { id: "test", label: "npm test  (sprawdź, czy wszystko działa)" },
+      { id: "add", label: "git add .  (zaznacz naprawione pliki)" },
       { id: "deploy", label: "npm run deploy  (wyślij program na sanie)" },
+      { id: "test", label: "npm test  (sprawdź, czy wszystko działa)" },
     ],
     funFact:
       "Najpierw zapis zmian, potem testy, a na końcu wysłanie programu. Ta kolejność ratuje Święta — i każdy zwykły dzień w pracy programisty.",

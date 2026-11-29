@@ -1,6 +1,6 @@
 // Wszystkie teksty interfejsu w jednym miejscu. Treść zadań leży w src/tasks.
 
-export const SCHOOL_URL = "https://example.edu/technik-programista"; // TODO: podmień na stronę szkoły
+export const SCHOOL_URL = "https://www.zstkolbuszowa.pl/KIERUNKI/TECHNIK_PROGRAMISTA.pdf";
 
 export const T = {
   brand: "MikołajSoft",
