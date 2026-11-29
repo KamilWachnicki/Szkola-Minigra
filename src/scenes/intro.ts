@@ -30,11 +30,9 @@ export function introScene(): Scene {
       );
 
       const facts = el("div", "facts");
-      [`${tasks.length} zadań`, "5–10 minut", "Bez instalacji", "Działa offline"].forEach(
-        (text) => {
-          facts.append(el("span", "fact", text));
-        },
-      );
+      [`${tasks.length} zadań`, "5–10 minut"].forEach((text) => {
+        facts.append(el("span", "fact", text));
+      });
 
       const start = button("Zaczynam debugować →", "btn primary", () => {
         click();
