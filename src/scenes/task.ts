@@ -7,6 +7,7 @@ import { T } from "../data/texts.pl";
 import { codeView } from "../ui/code-view";
 import { santaSays } from "../ui/dialog";
 import { button, el } from "../ui/dom";
+import { svgIcon, taskArtIcon } from "../ui/icons";
 import { startPickups } from "../ui/pickups";
 import { gameOverScene } from "./game-over";
 import { resultScene } from "./result";
@@ -26,6 +27,7 @@ export function taskScene(index: number): Scene {
 
       const screen = el("section", "screen task");
       screen.innerHTML = `
+        <ol class="stepper" aria-label="Postęp zadań"></ol>
         <div class="task-head">
           <div>
             <span class="kicker"></span>
@@ -42,15 +44,24 @@ export function taskScene(index: number): Scene {
         <div class="feedback" aria-live="polite"></div>
         <div class="effects" aria-hidden="true"></div>
       `;
+      const stepper = screen.querySelector(".stepper")!;
+      tasks.forEach((_, i) => {
+        const step = el("li", "step");
+        if (i < index) step.classList.add("done");
+        else if (i === index) step.classList.add("current");
+        step.textContent = String(i + 1);
+        stepper.append(step);
+      });
       screen.querySelector(".kicker")!.textContent = T.taskCounter(index + 1, tasks.length);
       screen.querySelector("h1")!.textContent = task.title;
-      screen.querySelector(".art")!.textContent = task.art;
+      screen.querySelector(".art")!.append(taskArtIcon(task.id));
       screen.querySelector(".dialog-slot")!.append(santaSays(task.santa));
       screen.querySelector(".prompt")!.textContent = task.prompt;
 
+      const codeSlot = screen.querySelector<HTMLElement>(".code-slot")!;
       const gapIndex =
         task.kind === "fill-gap" ? task.code.findIndex((l) => l.includes("___")) : -1;
-      screen.querySelector(".code-slot")!.append(codeView(task.code, task.codeTitle, gapIndex));
+      codeSlot.append(codeView(task.code, task.codeTitle, gapIndex));
 
       const interact = screen.querySelector<HTMLElement>(".interact")!;
       const feedback = screen.querySelector<HTMLElement>(".feedback")!;
@@ -75,9 +86,10 @@ export function taskScene(index: number): Scene {
         if (effect === "blue-screen") return;
         const text =
           effect === "xmas-loop"
-            ? "🎄 La la la... choinka śpiewa w pętli nieskończonej! 🎶"
-            : "🦌💃 Renifery tańczą makarenę. W pracy. W poniedziałek.";
-        const bubble = el("div", "effect-bubble", text);
+            ? "La la la... choinka śpiewa w pętli nieskończonej!"
+            : "Renifery tańczą makarenę. W pracy. W poniedziałek.";
+        const bubble = el("div", "effect-bubble");
+        bubble.append(svgIcon("sparkle", "ico ico-sm"), document.createTextNode(` ${text}`));
         effects.append(bubble);
         later(() => bubble.remove(), 3200);
       };
@@ -147,12 +159,22 @@ export function taskScene(index: number): Scene {
             return;
           }
           const item = task.items[itemIndex];
+          const snippet = [
+            "export function pakujPrezenty(worek) {",
+            `  ${item.text}`,
+            "  return sprawdzWorek(worek);",
+            "}",
+          ];
+          codeSlot.replaceChildren(codeView(snippet, task.codeTitle, 1));
+
           interact.innerHTML = "";
           const card = el("div", "comment-card");
-          card.append(el("code", "", item.text));
+          card.append(
+            el("span", "comment-count", `Komentarz ${itemIndex + 1} z ${task.items.length}`),
+          );
           const row = el("div", "row");
-          const keep = button("Zostaw ✅", "btn keep");
-          const remove = button("Usuń 🗑️", "btn danger");
+          const keep = button("Zostaw w kodzie", "btn keep");
+          const remove = button("Usuń z kodu", "btn danger");
           const decide = (keepIt: boolean): void => {
             keep.disabled = true;
             remove.disabled = true;
@@ -196,9 +218,12 @@ export function taskScene(index: number): Scene {
             list.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
             node.classList.add("active");
             body.innerHTML = "";
-            const pre = el("pre", "file-content");
-            pre.textContent = file.content.join("\n");
-            body.append(pre);
+            const highlightLine = file.password
+              ? file.content.findIndex((line) => line.includes("haslo"))
+              : file.name === ".gitignore"
+                ? file.content.findIndex((line) => line.includes(".env"))
+                : -1;
+            body.append(codeView(file.content, file.name, highlightLine));
             setFeedback(file.reaction, "info");
             if (file.password && !questionShown) {
               questionShown = true;
@@ -266,7 +291,7 @@ export function taskScene(index: number): Scene {
         if (done || over) return;
         addRage(1);
         checkOver();
-      }, 6000);
+      }, 8000);
     },
 
     unmount() {

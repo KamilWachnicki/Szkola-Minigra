@@ -1,14 +1,49 @@
 import { navigate, type Scene } from "../core/scene";
 import { resetRun, state } from "../core/store";
 import { SCHOOL_URL, T } from "../data/texts.pl";
+import { tasks } from "../tasks";
 import { click } from "../audio/sfx";
 import { button, el } from "../ui/dom";
 import { introScene } from "./intro";
 
 function titleFor(mistakes: number): string {
-  if (mistakes <= 1) return "Junior Christmas Debugger";
-  if (mistakes <= 4) return "Senior Panic Handler";
+  if (mistakes <= 2) return "Junior Christmas Debugger";
+  if (mistakes <= 5) return "Senior Panic Handler";
   return "Legenda Stack Overflow";
+}
+
+function drawSeal(ctx: CanvasRenderingContext2D, x: number, y: number): void {
+  ctx.save();
+  ctx.fillStyle = "#b91c1c";
+  ctx.beginPath();
+  for (let i = 0; i < 16; i += 1) {
+    const angle = (i * Math.PI) / 8;
+    const r = i % 2 === 0 ? 34 : 29;
+    const px = x + Math.cos(angle) * r;
+    const py = y + Math.sin(angle) * r;
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = "#f5c451";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(x, y, 22, 0, Math.PI * 2);
+  ctx.strokeStyle = "rgba(245,196,81,0.7)";
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  ctx.fillStyle = "#f5c451";
+  ctx.font = "700 13px ui-monospace, monospace";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("100%", x, y - 5);
+  ctx.font = "600 9px ui-monospace, monospace";
+  ctx.fillText("OK", x, y + 8);
+  ctx.restore();
 }
 
 function drawDiploma(canvas: HTMLCanvasElement, name: string, title: string): void {
@@ -18,12 +53,18 @@ function drawDiploma(canvas: HTMLCanvasElement, name: string, title: string): vo
   const H = canvas.height;
 
   const bg = ctx.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, "#0b1020");
-  bg.addColorStop(1, "#141d33");
+  bg.addColorStop(0, "#071118");
+  bg.addColorStop(1, "#0d222e");
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
-  ctx.fillStyle = "rgba(255,255,255,0.3)";
+  const glow = ctx.createRadialGradient(W / 2, 190, 20, W / 2, 190, 360);
+  glow.addColorStop(0, "rgba(245, 196, 81, 0.14)");
+  glow.addColorStop(1, "rgba(245, 196, 81, 0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = "rgba(255,255,255,0.32)";
   for (let i = 0; i < 70; i += 1) {
     const x = (i * 173) % W;
     const y = (i * 97) % H;
@@ -33,70 +74,85 @@ function drawDiploma(canvas: HTMLCanvasElement, name: string, title: string): vo
     ctx.fill();
   }
 
-  ctx.strokeStyle = "#f4c95d";
+  ctx.strokeStyle = "#f5c451";
   ctx.lineWidth = 6;
   ctx.strokeRect(30, 30, W - 60, H - 60);
-  ctx.strokeStyle = "rgba(244,201,93,0.35)";
+  ctx.strokeStyle = "rgba(245,196,81,0.35)";
   ctx.lineWidth = 2;
   ctx.strokeRect(46, 46, W - 92, H - 92);
 
-  ctx.textAlign = "center";
-  ctx.fillStyle = "#93a4c3";
-  ctx.font = "600 22px ui-monospace, monospace";
-  ctx.fillText("MIKOŁAJSOFT · DZIAŁ IT", W / 2, 112);
+  // Festive corner ornaments
+  const corners: Array<[number, number]> = [
+    [46, 46],
+    [W - 46, 46],
+    [46, H - 46],
+    [W - 46, H - 46],
+  ];
+  corners.forEach(([cx, cy], idx) => {
+    ctx.fillStyle = idx % 2 === 0 ? "#ef4444" : "#22c55e";
+    ctx.beginPath();
+    ctx.arc(cx, cy, 8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#f5c451";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  });
 
-  ctx.fillStyle = "#f4c95d";
-  ctx.font = "700 54px ui-monospace, monospace";
-  ctx.fillText("DYPLOM UKOŃCZENIA", W / 2, 186);
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#9db4c7";
+  ctx.font = "600 20px ui-monospace, monospace";
+  ctx.fillText("MIKOŁAJSOFT · DZIAŁ IT", W / 2, 98);
+
+  ctx.fillStyle = "#f5c451";
+  ctx.font = "700 52px ui-monospace, monospace";
+  ctx.fillText("DYPLOM UKOŃCZENIA", W / 2, 166);
 
   ctx.fillStyle = "#e6edf7";
-  ctx.font = "400 24px ui-monospace, monospace";
-  ctx.fillText("Święty Kod i Zbuntowane Renifery", W / 2, 226);
+  ctx.font = "400 22px ui-monospace, monospace";
+  ctx.fillText("Święty Kod i Zbuntowane Renifery", W / 2, 206);
 
-  ctx.fillStyle = "#93a4c3";
-  ctx.font = "400 20px ui-monospace, monospace";
-  ctx.fillText("dla", W / 2, 290);
+  ctx.fillStyle = "#9db4c7";
+  ctx.font = "400 18px ui-monospace, monospace";
+  ctx.fillText("dla", W / 2, 266);
 
   ctx.fillStyle = "#ffffff";
-  ctx.font = "700 58px ui-monospace, monospace";
-  ctx.fillText(name, W / 2, 356);
+  ctx.font = "700 54px ui-monospace, monospace";
+  ctx.fillText(name, W / 2, 330);
 
-  ctx.strokeStyle = "#2a3a5a";
-  ctx.lineWidth = 1;
+  ctx.strokeStyle = "rgba(148, 197, 214, 0.35)";
+  ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.moveTo(W / 2 - 250, 392);
-  ctx.lineTo(W / 2 + 250, 392);
+  ctx.moveTo(W / 2 - 250, 362);
+  ctx.lineTo(W / 2 + 250, 362);
   ctx.stroke();
 
-  ctx.fillStyle = "#22c55e";
-  ctx.font = "700 30px ui-monospace, monospace";
-  ctx.fillText(title, W / 2, 444);
+  ctx.fillStyle = "#4ade80";
+  ctx.font = "700 28px ui-monospace, monospace";
+  ctx.fillText(title, W / 2, 412);
 
-  ctx.fillStyle = "#93a4c3";
-  ctx.font = "400 20px ui-monospace, monospace";
-  ctx.fillText("za naprawę 5 bugów przed rozdaniem prezentów", W / 2, 486);
+  ctx.fillStyle = "#9db4c7";
+  ctx.font = "400 19px ui-monospace, monospace";
+  ctx.fillText(`za naprawę ${tasks.length} bugów przed rozdaniem prezentów`, W / 2, 452);
 
   const date = new Date().toLocaleDateString("pl-PL");
-  ctx.fillText(`Wydano: ${date}`, W / 2, 540);
+  ctx.fillText(`Wydano: ${date}`, W / 2, 496);
 
-  ctx.fillStyle = "#e6edf7";
-  ctx.font = 'italic 40px "Segoe Script", "Comic Sans MS", cursive';
-  ctx.fillText("Mikołaj", W / 2 + 250, 616);
+  drawSeal(ctx, 190, 580);
 
-  ctx.strokeStyle = "#93a4c3";
+  ctx.fillStyle = "#f1f5f9";
+  ctx.font = 'italic 38px "Segoe Script", "Comic Sans MS", cursive';
+  ctx.fillText("Mikołaj", W / 2 + 230, 574);
+
+  ctx.strokeStyle = "rgba(157, 180, 199, 0.7)";
+  ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.moveTo(W / 2 + 120, 636);
-  ctx.lineTo(W / 2 + 380, 636);
+  ctx.moveTo(W / 2 + 110, 592);
+  ctx.lineTo(W / 2 + 350, 592);
   ctx.stroke();
 
-  ctx.fillStyle = "#5b6b88";
-  ctx.font = "400 16px ui-monospace, monospace";
-  ctx.fillText("podpis Świętego", W / 2 + 250, 660);
-  ctx.textAlign = "left";
-  ctx.fillText("MikołajSoft v2.0", 66, H - 64);
-  ctx.textAlign = "right";
-  ctx.fillText("technik programista", W - 66, H - 64);
-  ctx.textAlign = "center";
+  ctx.fillStyle = "#9db4c7";
+  ctx.font = "400 15px ui-monospace, monospace";
+  ctx.fillText("podpis Świętego", W / 2 + 230, 616);
 }
 
 export function diplomaScene(): Scene {

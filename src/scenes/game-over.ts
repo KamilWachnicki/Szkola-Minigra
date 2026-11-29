@@ -3,6 +3,7 @@ import { state, update } from "../core/store";
 import { tasks } from "../tasks";
 import { T } from "../data/texts.pl";
 import { button, el } from "../ui/dom";
+import { svgIcon } from "../ui/icons";
 import { taskScene } from "./task";
 
 export function gameOverScene(): Scene {
@@ -10,7 +11,7 @@ export function gameOverScene(): Scene {
     mount(root) {
       const task = tasks[state.taskIndex];
       const screen = el("section", "bsod");
-      const sad = el("div", "sad", "🎅💥");
+      const sad = svgIcon("crash", "sad-ico");
       const title = el("h1", "", "BLUE SCREEN OF CHRISTMAS");
       const msg = el("p", "", "Wściekłość Świętego osiągnęła 100%. Prezenty wstrzymane.");
       const err = el("pre", "");

@@ -1,5 +1,6 @@
 import { T } from "../data/texts.pl";
 import { el } from "./dom";
+import { svgIcon } from "./icons";
 
 export type PickupKind = "coffee" | "meme";
 
@@ -12,17 +13,17 @@ export function startPickups(host: HTMLElement, onCollect: (kind: PickupKind) =>
     if (spawned >= 2) return;
     spawned += 1;
     const kind: PickupKind = Math.random() < 0.6 ? "coffee" : "meme";
-    const node = el("button", "pickup", kind === "coffee" ? "☕" : "🐸");
+    const node = el("button", `pickup pickup-${kind}`);
     node.type = "button";
+    node.append(svgIcon(kind, "ico"));
     node.setAttribute("aria-label", kind === "coffee" ? T.coffee : T.meme);
-    node.style.left = `${8 + Math.random() * 72}%`;
-    node.style.top = `${18 + Math.random() * 62}%`;
+    node.style.left = `${10 + Math.random() * 76}%`;
     node.addEventListener("click", () => {
       onCollect(kind);
       node.remove();
     });
     host.append(node);
-    timers.push(window.setTimeout(() => node.remove(), 4000));
+    timers.push(window.setTimeout(() => node.remove(), 5500));
   };
 
   const loop = (): void => {

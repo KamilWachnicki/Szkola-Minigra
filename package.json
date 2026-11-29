@@ -10,12 +10,12 @@
     "lint": "oxlint",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
-    "check": "npm run lint && npm run fmt:check && tsc --noEmit"
+    "check": "pnpm run lint && pnpm run fmt:check && tsc --noEmit"
   },
   "devDependencies": {
     "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0",
-    "typescript": "~5.9.3",
+    "typescript": "^7.0.2",
     "vite": "^8.4.0"
   }
 }

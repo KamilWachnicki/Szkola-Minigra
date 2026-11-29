@@ -5,10 +5,10 @@
 ## Uruchomienie
 
 ```bash
-npm install
-npm run dev      # http://localhost:5173
-npm run build    # tsc --noEmit + vite build do dist/
-npm run check    # oxlint + oxfmt --check + tsc --noEmit
+pnpm install
+pnpm run dev      # http://localhost:5173
+pnpm run build    # tsc --noEmit + vite build do dist/
+pnpm run check    # oxlint + oxfmt --check + tsc --noEmit
 ```
 
 Build używa `base: './'`, więc `dist/` działa w iframe i pod dowolną ścieżką na stronie szkoły.

@@ -4,6 +4,7 @@ import { tasks } from "../tasks";
 import { T } from "../data/texts.pl";
 import { santaSays } from "../ui/dialog";
 import { button, el } from "../ui/dom";
+import { svgIcon } from "../ui/icons";
 import { finaleScene } from "./finale";
 import { taskScene } from "./task";
 
@@ -12,8 +13,14 @@ export function resultScene(index: number): Scene {
     mount(root) {
       const task = tasks[index];
       const screen = el("section", "screen result");
+      const kicker = el("span", "kicker");
+      kicker.append(
+        svgIcon("check", "ico ico-sm"),
+        document.createTextNode(`Zadanie ${index + 1} ukończone`),
+      );
+
       screen.append(
-        el("span", "kicker", `Zadanie ${index + 1} ukończone ✅`),
+        kicker,
         el("h1", "", "Bug naprawiony"),
         santaSays(
           `„${task.title}” — naprawione. Mikołaj jeszcze nie dziękuje, ale już nie krzyczy.`,

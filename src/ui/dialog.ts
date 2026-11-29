@@ -2,8 +2,15 @@ import { el } from "./dom";
 
 export function santaSays(text: string, who = "Mikołaj"): HTMLElement {
   const wrap = el("div", "dialog");
-  const avatar = el("div", "avatar", "🎅");
+  const avatar = el("div", "avatar");
   avatar.setAttribute("aria-hidden", "true");
+  const img = document.createElement("img");
+  img.src = "/art/santa-avatar.jpg";
+  img.alt = "";
+  img.width = 52;
+  img.height = 52;
+  avatar.append(img);
+
   const bubble = el("div", "bubble");
   const name = el("span", "who", who);
   const line = el("p", "", text);
