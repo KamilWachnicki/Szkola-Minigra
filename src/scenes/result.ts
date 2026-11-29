@@ -32,10 +32,10 @@ export function resultScene(index: number): Scene {
 
       const stats = el("div", "stats");
       stats.append(
+        el("span", "", `Seria: ${state.streak} (rekord: ${state.bestStreak})`),
         el("span", "", `Błędy: ${state.mistakes}`),
-        el("span", "", `Bonusy: ${state.bonuses}`),
         el("span", "", `Kawy: ${state.coffees}`),
-        el("span", "", `Memy: ${state.memes}`),
+        el("span", "", `Tarcze: ${state.memes}`),
       );
 
       const next = button(

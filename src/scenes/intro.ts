@@ -47,7 +47,7 @@ export function introScene(): Scene {
         hero,
         facts,
         santaSays(
-          "Pamiętaj: zły wybór podnosi moją wściekłość. Kawa ją obniża, a mem daje tarczę na jeden błąd. Dźwięk włączysz przyciskiem w prawym górnym rogu.",
+          "Pamiętaj: zły wybór podnosi moją wściekłość. Kawa ją obniża, a tarcza chroni przed jednym błędem. Dźwięk włączysz przyciskiem w prawym górnym rogu.",
         ),
         center,
         el("p", "credit", `MikołajSoft ${T.version} · ${T.credit}`),

@@ -8,7 +8,8 @@ export type IconName =
   | "check"
   | "diploma"
   | "crash"
-  | "sparkle";
+  | "sparkle"
+  | "streak";
 
 const ICONS: Record<IconName, string> = {
   brandTree: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -61,6 +62,9 @@ const ICONS: Record<IconName, string> = {
   </svg>`,
   sparkle: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
     <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z" fill="#f5c451"/>
+  </svg>`,
+  streak: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="currentColor" fill-opacity="0.25"/>
   </svg>`,
 };
 

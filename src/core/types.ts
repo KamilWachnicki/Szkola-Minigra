@@ -50,6 +50,8 @@ export type GameState = {
   taskIndex: number;
   mistakes: number;
   bonuses: number;
+  streak: number;
+  bestStreak: number;
   muted: boolean;
   name: string;
 };

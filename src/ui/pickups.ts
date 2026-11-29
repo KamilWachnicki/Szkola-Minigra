@@ -15,7 +15,7 @@ export function startPickups(host: HTMLElement, onCollect: (kind: PickupKind) =>
     const kind: PickupKind = Math.random() < 0.6 ? "coffee" : "meme";
     const node = el("button", `pickup pickup-${kind}`);
     node.type = "button";
-    node.append(svgIcon(kind, "ico"));
+    node.append(svgIcon(kind === "coffee" ? "coffee" : "shield", "ico"));
     node.setAttribute("aria-label", kind === "coffee" ? T.coffee : T.meme);
     node.style.left = `${10 + Math.random() * 76}%`;
     node.addEventListener("click", () => {

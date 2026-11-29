@@ -15,7 +15,7 @@ export const T = {
   wrong: "Błąd!",
   shield: "Mem pochłonął błąd!",
   coffee: "Kawa! −15 wściekłości",
-  meme: "Mem! Tarcza na jeden błąd",
+  meme: "Tarcza na jeden błąd!",
   schoolLabel: "Chcesz robić to naprawdę? Technik programista",
   schoolCta: "Zobacz kierunek technik programista →",
   download: "Pobierz dyplom jako PNG",

@@ -9,12 +9,16 @@ export function mountRageBar(host: HTMLElement): void {
         <div class="rage-head"><span>${T.rage}</span><b class="rage-val"></b></div>
         <div class="rage-track"><div class="rage-fill"></div></div>
       </div>
+      <div class="streak-badge" aria-live="polite" hidden></div>
       <div class="shield-badge" aria-live="polite" hidden></div>
     </div>
   `;
   const bar = host.querySelector<HTMLElement>(".rage")!;
   const fill = host.querySelector<HTMLElement>(".rage-fill")!;
   const value = host.querySelector<HTMLElement>(".rage-val")!;
+  const streakBadge = host.querySelector<HTMLElement>(".streak-badge")!;
+  const streakText = document.createTextNode("");
+  streakBadge.append(svgIcon("streak", "ico ico-sm"), streakText);
   const shieldBadge = host.querySelector<HTMLElement>(".shield-badge")!;
   shieldBadge.append(svgIcon("shield", "ico ico-sm"), document.createTextNode("Tarcza"));
 
@@ -25,6 +29,8 @@ export function mountRageBar(host: HTMLElement): void {
     bar.setAttribute("aria-valuenow", String(rage));
     bar.classList.toggle("hot", rage >= 70);
     bar.classList.toggle("critical", rage >= 90);
+    streakBadge.hidden = state.streak < 2;
+    streakText.textContent = `Seria ×${state.streak}`;
     shieldBadge.hidden = !state.shield;
   };
 

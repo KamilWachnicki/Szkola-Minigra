@@ -6,12 +6,13 @@ import { T } from "./data/texts.pl";
 import { introScene } from "./scenes/intro";
 import { svgIcon } from "./ui/icons";
 import { mountRageBar } from "./ui/rage-bar";
+import { mountSnow } from "./ui/snow";
 
 const app = document.querySelector<HTMLDivElement>("#app");
 if (!app) throw new Error("Brak elementu #app");
 
 app.innerHTML = `
-  <div class="snow" aria-hidden="true"></div>
+  <canvas class="snow-canvas" aria-hidden="true"></canvas>
   <header class="topbar">
     <span class="brand"></span>
     <div id="rage-slot"></div>
@@ -54,6 +55,7 @@ for (let i = 0; i < 24; i += 1) {
   lights.append(bulb);
 }
 
+mountSnow(app.querySelector<HTMLCanvasElement>(".snow-canvas")!);
 mountRageBar(app.querySelector<HTMLElement>("#rage-slot")!);
 initSceneManager(app.querySelector<HTMLElement>("#scene")!);
 navigate(introScene());

@@ -1,5 +1,5 @@
 import { navigate, type Scene } from "../core/scene";
-import { addRage, state, update } from "../core/store";
+import { addRage, bumpStreak, state, update } from "../core/store";
 import type { Effect, Option } from "../core/types";
 import { tasks } from "../tasks";
 import { bad, click, good, jingle, pickup } from "../audio/sfx";
@@ -116,7 +116,7 @@ export function taskScene(index: number): Scene {
           return;
         }
         bad();
-        update({ mistakes: state.mistakes + 1 });
+        update({ mistakes: state.mistakes + 1, streak: 0 });
         addRage(rage);
         setFeedback(reaction, "bad");
         checkOver();
@@ -126,6 +126,7 @@ export function taskScene(index: number): Scene {
         if (done || over) return;
         if (opt.correct) {
           node.classList.add("chosen");
+          bumpStreak();
           good();
           onCorrect();
           return;
@@ -179,6 +180,7 @@ export function taskScene(index: number): Scene {
             keep.disabled = true;
             remove.disabled = true;
             if (keepIt === item.keep) {
+              bumpStreak();
               good();
               setFeedback(item.reaction, "ok");
             } else {
@@ -243,12 +245,13 @@ export function taskScene(index: number): Scene {
         const checkOrder = (): void => {
           const correct = task.cards.map((card) => card.id);
           if (picked.every((id, i) => id === correct[i])) {
+            bumpStreak();
             good();
             complete("Hotfix wdrożony. Prezenty lecą. Mikołaj płacze ze szczęścia.");
             return;
           }
           bad();
-          update({ mistakes: state.mistakes + 1 });
+          update({ mistakes: state.mistakes + 1, streak: 0 });
           addRage(20);
           setFeedback("Zła kolejność. System wysłał prezenty... do zeszłego roku.", "bad");
           over = true;
@@ -291,7 +294,7 @@ export function taskScene(index: number): Scene {
         if (done || over) return;
         addRage(1);
         checkOver();
-      }, 8000);
+      }, 1500);
     },
 
     unmount() {

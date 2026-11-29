@@ -9,9 +9,16 @@ function freshState(): GameState {
     taskIndex: 0,
     mistakes: 0,
     bonuses: 0,
+    streak: 0,
+    bestStreak: 0,
     muted: true,
     name: "",
   };
+}
+
+export function bumpStreak(): void {
+  const next = state.streak + 1;
+  update({ streak: next, bestStreak: Math.max(state.bestStreak, next) });
 }
 
 export let state: GameState = freshState();
