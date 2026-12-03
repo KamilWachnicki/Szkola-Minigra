@@ -1,3 +1,4 @@
+import santaAvatar from "../assets/santa-storybook-avatar.webp";
 import { el } from "./dom";
 
 export function santaSays(text: string, who = "Mikołaj"): HTMLElement {
@@ -5,7 +6,7 @@ export function santaSays(text: string, who = "Mikołaj"): HTMLElement {
   const avatar = el("div", "avatar");
   avatar.setAttribute("aria-hidden", "true");
   const img = document.createElement("img");
-  img.src = "/art/santa-avatar.jpg";
+  img.src = santaAvatar;
   img.alt = "";
   img.width = 52;
   img.height = 52;

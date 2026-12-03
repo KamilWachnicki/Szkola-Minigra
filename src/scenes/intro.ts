@@ -1,55 +1,78 @@
-import { navigate, type Scene } from "../core/scene";
-import { T } from "../data/texts.pl";
-import { tasks } from "../tasks";
+import heroWorkshop from "../assets/workshop-storybook.webp";
 import { click } from "../audio/sfx";
+import { navigate, type Scene } from "../core/scene";
+import { tasks } from "../tasks";
 import { santaSays } from "../ui/dialog";
 import { button, el } from "../ui/dom";
+import { svgIcon } from "../ui/icons";
 import { taskScene } from "./task";
 
 export function introScene(): Scene {
   return {
     mount(root) {
       const screen = el("section", "screen intro");
-      const hero = el("div", "hero");
-
-      const artFrame = el("div", "hero-art");
-      const img = document.createElement("img");
-      img.src = "/art/hero-workshop.jpg";
-      img.alt = "Warsztat Świętego Mikołaja — Mikołaj i renifer przy komputerze";
-      artFrame.append(img);
-
-      hero.append(
-        artFrame,
-        el("span", "kicker", "Minigra o zawodzie technik programista"),
-        el("h1", "", "Święty Kod i Zbuntowane Renifery"),
-        el(
-          "p",
-          "",
-          `Mikołaj zamówił System Dystrybucji Prezentów 2.0. Programista przypadkiem wgrał do kodu memy, koty i komentarze z internetu. Napraw ${tasks.length} bugów, zanim skończy się cierpliwość Świętego.`,
-        ),
+      const hero = el("div", "intro-hero");
+      const copy = el("div", "intro-copy");
+      const kicker = el("span", "kicker");
+      kicker.append(
+        svgIcon("snowflake", "ico ico-sm"),
+        document.createTextNode("Świąteczny quiz programistyczny"),
       );
 
-      const facts = el("div", "facts");
-      [`${tasks.length} zadań`, "5–10 minut"].forEach((text) => {
-        facts.append(el("span", "fact", text));
-      });
+      const title = el("h1");
+      title.append(document.createTextNode("Święty Kod "), el("em", "", "i Zbuntowane Renifery"));
 
-      const start = button("Zaczynam debugować →", "btn primary", () => {
+      const start = button("", "btn primary btn-icon start-btn", () => {
         click();
         navigate(taskScene(0));
       });
-      const center = el("div", "center");
-      center.append(start);
+      start.append(svgIcon("gift"), document.createTextNode("Rozpocznij quiz"));
 
-      screen.append(
-        hero,
-        facts,
-        santaSays(
-          "Pamiętaj: zły wybór podnosi moją wściekłość. Kawa ją obniża, a tarcza chroni przed jednym błędem. Dźwięk włączysz przyciskiem w prawym górnym rogu.",
+      const facts = el("ul", "facts");
+      const taskCount = el("li", "fact");
+      taskCount.append(svgIcon("terminal"), document.createTextNode(`${tasks.length} zadań`));
+      const duration = el("li", "fact");
+      duration.append(svgIcon("clock"), document.createTextNode("5–10 minut"));
+      facts.append(taskCount, duration);
+
+      copy.append(
+        kicker,
+        title,
+        el(
+          "p",
+          "intro-lead",
+          "System rozdawania prezentów się zepsuł. Pomóż Mikołajowi naprawić kod i wyślij sanie w trasę, zanim nadejdzie świt.",
         ),
-        center,
-        el("p", "credit", `MikołajSoft ${T.version} · ${T.credit}`),
+        start,
+        facts,
       );
+
+      const art = el("div", "intro-illustration");
+      const frame = el("div", "art-frame");
+      const img = el("img");
+      img.src = heroWorkshop;
+      img.alt = "Mikołaj i Rudolf przy komputerze w świątecznym warsztacie";
+      frame.append(img);
+      const star = svgIcon("sparkle", "art-star");
+      const seal = el("div", "art-seal");
+      seal.setAttribute("aria-hidden", "true");
+      seal.append(svgIcon("gift"));
+      art.append(frame, star, seal);
+
+      const guide = el("aside", "intro-guide");
+      guide.append(
+        santaSays(
+          "Im bardziej się wściekam, tym mocniej sypie śnieg. Kawa mnie uspokaja, a tarcza chroni przed karą za jeden błąd.",
+          "Wiadomość od Mikołaja",
+        ),
+      );
+      const bonuses = el("div", "guide-icons");
+      bonuses.setAttribute("aria-hidden", "true");
+      bonuses.append(svgIcon("coffee"), svgIcon("shield"));
+      guide.append(bonuses);
+
+      hero.append(copy, art);
+      screen.append(hero, guide);
       root.append(screen);
     },
   };

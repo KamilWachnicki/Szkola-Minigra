@@ -39,7 +39,7 @@ export type Task = TaskBase &
     | { kind: "fill-gap"; options: Option[] }
     | { kind: "sort"; items: SortItem[] }
     | { kind: "search"; files: ExplorerFile[]; question: string; options: Option[] }
-    | { kind: "order"; cards: { id: string; label: string }[] }
+    | { kind: "order"; cards: { id: string; label: string }[]; correctOrder: string[] }
   );
 
 export type GameState = {

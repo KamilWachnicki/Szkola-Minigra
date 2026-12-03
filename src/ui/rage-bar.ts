@@ -6,7 +6,7 @@ export function mountRageBar(host: HTMLElement): void {
   host.innerHTML = `
     <div class="rage-wrap">
       <div class="rage" role="progressbar" aria-label="${T.rage}" aria-valuemin="0" aria-valuemax="100">
-        <div class="rage-head"><span>${T.rage}</span><b class="rage-val"></b></div>
+        <div class="rage-head"><span class="rage-label"></span><b class="rage-val"></b></div>
         <div class="rage-track"><div class="rage-fill"></div></div>
       </div>
       <div class="streak-badge" aria-live="polite" hidden></div>
@@ -16,6 +16,9 @@ export function mountRageBar(host: HTMLElement): void {
   const bar = host.querySelector<HTMLElement>(".rage")!;
   const fill = host.querySelector<HTMLElement>(".rage-fill")!;
   const value = host.querySelector<HTMLElement>(".rage-val")!;
+  host
+    .querySelector(".rage-label")!
+    .append(svgIcon("snowflake", "ico ico-sm"), document.createTextNode(T.rage));
   const streakBadge = host.querySelector<HTMLElement>(".streak-badge")!;
   const streakText = document.createTextNode("");
   streakBadge.append(svgIcon("streak", "ico ico-sm"), streakText);

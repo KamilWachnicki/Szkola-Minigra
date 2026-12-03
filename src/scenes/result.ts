@@ -1,7 +1,6 @@
 import { navigate, type Scene } from "../core/scene";
 import { state } from "../core/store";
 import { tasks } from "../tasks";
-import { T } from "../data/texts.pl";
 import { santaSays } from "../ui/dialog";
 import { button, el } from "../ui/dom";
 import { svgIcon } from "../ui/icons";
@@ -39,7 +38,7 @@ export function resultScene(index: number): Scene {
       );
 
       const next = button(
-        index + 1 < tasks.length ? "Następne zadanie →" : "Finał →",
+        index + 1 < tasks.length ? "Następne zadanie" : "Finał",
         "btn primary",
         () => {
           navigate(index + 1 < tasks.length ? taskScene(index + 1) : finaleScene());
@@ -48,7 +47,7 @@ export function resultScene(index: number): Scene {
 
       const center = el("div", "center");
       center.append(next);
-      screen.append(fact, stats, center, el("p", "credit", T.credit));
+      screen.append(fact, stats, center);
       root.append(screen);
     },
   };

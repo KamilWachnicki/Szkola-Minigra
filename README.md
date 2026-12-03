@@ -1,14 +1,17 @@
 # Święty Kod i Zbuntowane Renifery
 
-Świąteczna minigra przeglądarkowa o zawodzie **technik programista** — 8 bugów, 5–8 minut, jeden bardzo zmęczony Mikołaj.
+Świąteczny quiz o zawodzie **technik programista**. Pomóż Mikołajowi naprawić osiem usterek w systemie rozdawania prezentów.
 
-## Uruchomienie
+## Gra offline
+
+Otwórz `dist/index.html` bezpośrednio w przeglądarce. Przy kopiowaniu lub udostępnianiu gry zachowaj folder `assets` obok pliku HTML. Gra, ilustracje, muzyka i generator dyplomu działają bez serwera i bez internetu. Link do strony szkoły na ekranie dyplomu wymaga połączenia.
+
+## Praca nad projektem
 
 ```bash
 pnpm install
-pnpm run dev      # http://localhost:5173
-pnpm run build    # tsc --noEmit + vite build do dist/
-pnpm run check    # oxlint + oxfmt --check + tsc --noEmit
+pnpm run dev
+pnpm run build
 ```
 
-Build używa `base: './'`, więc `dist/` działa w iframe i pod dowolną ścieżką na stronie szkoły.
+Polecenie `pnpm run build` sprawdza typy i umieszcza CSS oraz JavaScript w `dist/index.html`. W folderze `dist/assets` znajdują się ilustracje, muzyka i fonty. Gotową grę można też osadzić w iframe na stronie szkoły.

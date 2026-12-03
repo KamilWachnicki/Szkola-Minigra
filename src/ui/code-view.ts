@@ -1,7 +1,7 @@
 import { el } from "./dom";
 
 const TOKEN_RE =
-  /(\/\/.*$|#.*$|"(?:\\.|[^"])*"|'(?:\\.|[^'])*'|\b(?:const|let|var|export|function|return|true|false|null|delete|while|git|npm)\b|\b\d+\b|___)/g;
+  /(\/\/.*$|#.*$|"(?:\\.|[^"])*"|'(?:\\.|[^'])*'|\b(?:const|let|var|export|function|return|true|false|null|delete|if|else|for|while|git|npm)\b|\b\d+\b|___)/g;
 
 function highlightLine(line: string): DocumentFragment {
   const frag = document.createDocumentFragment();
@@ -51,7 +51,9 @@ export function codeView(
     if (index === highlight) row.classList.add("gap");
     const codeText = el("span", "code-text");
     codeText.append(highlightLine(line));
-    row.append(el("span", "ln", String(index + 1)), codeText);
+    const lineNumber = el("span", "ln", String(index + 1));
+    lineNumber.setAttribute("aria-hidden", "true");
+    row.append(lineNumber, codeText);
     body.append(row);
   });
 

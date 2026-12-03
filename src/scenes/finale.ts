@@ -1,3 +1,4 @@
+import finaleSleigh from "../assets/sleigh-storybook.webp";
 import { navigate, type Scene } from "../core/scene";
 import { state, update } from "../core/store";
 import { T } from "../data/texts.pl";
@@ -30,7 +31,7 @@ export function finaleScene(): Scene {
 
       const artFrame = el("div", "hero-art");
       const img = document.createElement("img");
-      img.src = "/art/finale-sleigh.jpg";
+      img.src = finaleSleigh;
       img.alt = "Sanie Świętego Mikołaja lecące nad zaśnieżonymi dachami";
       artFrame.append(img);
 
@@ -87,10 +88,8 @@ export function finaleScene(): Scene {
         ),
         field,
         center,
-        el("p", "credit", T.credit),
       );
       root.append(screen);
-      input.focus();
     },
   };
 }

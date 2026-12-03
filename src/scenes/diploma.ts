@@ -14,7 +14,7 @@ function titleFor(mistakes: number): string {
 
 function drawSeal(ctx: CanvasRenderingContext2D, x: number, y: number): void {
   ctx.save();
-  ctx.fillStyle = "#b91c1c";
+  ctx.fillStyle = "#a93030";
   ctx.beginPath();
   for (let i = 0; i < 16; i += 1) {
     const angle = (i * Math.PI) / 8;
@@ -26,7 +26,7 @@ function drawSeal(ctx: CanvasRenderingContext2D, x: number, y: number): void {
   }
   ctx.closePath();
   ctx.fill();
-  ctx.strokeStyle = "#f5c451";
+  ctx.strokeStyle = "#e9c88c";
   ctx.lineWidth = 2;
   ctx.stroke();
 
@@ -36,7 +36,7 @@ function drawSeal(ctx: CanvasRenderingContext2D, x: number, y: number): void {
   ctx.lineWidth = 1.5;
   ctx.stroke();
 
-  ctx.fillStyle = "#f5c451";
+  ctx.fillStyle = "#ffe4ac";
   ctx.font = "700 13px ui-monospace, monospace";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
@@ -53,14 +53,14 @@ function drawDiploma(canvas: HTMLCanvasElement, name: string, title: string): vo
   const H = canvas.height;
 
   const bg = ctx.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, "#071118");
-  bg.addColorStop(1, "#0d222e");
+  bg.addColorStop(0, "#284b3c");
+  bg.addColorStop(1, "#122921");
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
   const glow = ctx.createRadialGradient(W / 2, 190, 20, W / 2, 190, 360);
-  glow.addColorStop(0, "rgba(245, 196, 81, 0.14)");
-  glow.addColorStop(1, "rgba(245, 196, 81, 0)");
+  glow.addColorStop(0, "rgba(240, 212, 150, 0.12)");
+  glow.addColorStop(1, "rgba(240, 212, 150, 0)");
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, W, H);
 
@@ -74,7 +74,7 @@ function drawDiploma(canvas: HTMLCanvasElement, name: string, title: string): vo
     ctx.fill();
   }
 
-  ctx.strokeStyle = "#f5c451";
+  ctx.strokeStyle = "#e9c88c";
   ctx.lineWidth = 6;
   ctx.strokeRect(30, 30, W - 60, H - 60);
   ctx.strokeStyle = "rgba(245,196,81,0.35)";
@@ -89,49 +89,49 @@ function drawDiploma(canvas: HTMLCanvasElement, name: string, title: string): vo
     [W - 46, H - 46],
   ];
   corners.forEach(([cx, cy], idx) => {
-    ctx.fillStyle = idx % 2 === 0 ? "#ef4444" : "#22c55e";
+    ctx.fillStyle = idx % 2 === 0 ? "#af3735" : "#648f70";
     ctx.beginPath();
     ctx.arc(cx, cy, 8, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = "#f5c451";
+    ctx.strokeStyle = "#e9c88c";
     ctx.lineWidth = 2;
     ctx.stroke();
   });
 
   ctx.textAlign = "center";
-  ctx.fillStyle = "#9db4c7";
+  ctx.fillStyle = "#d5e0cd";
   ctx.font = "600 20px ui-monospace, monospace";
   ctx.fillText("MIKOŁAJSOFT · DZIAŁ IT", W / 2, 98);
 
-  ctx.fillStyle = "#f5c451";
-  ctx.font = "700 52px ui-monospace, monospace";
+  ctx.fillStyle = "#f0d496";
+  ctx.font = '700 51px "Noto Serif", Georgia, serif';
   ctx.fillText("DYPLOM UKOŃCZENIA", W / 2, 166);
 
-  ctx.fillStyle = "#e6edf7";
-  ctx.font = "400 22px ui-monospace, monospace";
+  ctx.fillStyle = "#fff6e2";
+  ctx.font = "400 23px system-ui, sans-serif";
   ctx.fillText("Święty Kod i Zbuntowane Renifery", W / 2, 206);
 
-  ctx.fillStyle = "#9db4c7";
-  ctx.font = "400 18px ui-monospace, monospace";
+  ctx.fillStyle = "#d5e0cd";
+  ctx.font = "400 20px system-ui, sans-serif";
   ctx.fillText("dla", W / 2, 266);
 
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "700 54px ui-monospace, monospace";
-  ctx.fillText(name, W / 2, 330);
+  ctx.fillStyle = "#fff6e2";
+  ctx.font = '700 59px "Noto Serif", Georgia, serif';
+  ctx.fillText(name, W / 2, 332, W - 158);
 
-  ctx.strokeStyle = "rgba(148, 197, 214, 0.35)";
+  ctx.strokeStyle = "rgba(240, 212, 150, 0.55)";
   ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.moveTo(W / 2 - 250, 362);
   ctx.lineTo(W / 2 + 250, 362);
   ctx.stroke();
 
-  ctx.fillStyle = "#4ade80";
-  ctx.font = "700 28px ui-monospace, monospace";
+  ctx.fillStyle = "#f0d496";
+  ctx.font = "700 27px system-ui, sans-serif";
   ctx.fillText(title, W / 2, 412);
 
-  ctx.fillStyle = "#9db4c7";
-  ctx.font = "400 19px ui-monospace, monospace";
+  ctx.fillStyle = "#d5e0cd";
+  ctx.font = "400 19px system-ui, sans-serif";
   ctx.fillText(`za naprawę ${tasks.length} bugów przed rozdaniem prezentów`, W / 2, 452);
 
   const date = new Date().toLocaleDateString("pl-PL");
@@ -139,19 +139,19 @@ function drawDiploma(canvas: HTMLCanvasElement, name: string, title: string): vo
 
   drawSeal(ctx, 190, 580);
 
-  ctx.fillStyle = "#f1f5f9";
-  ctx.font = 'italic 38px "Segoe Script", "Comic Sans MS", cursive';
+  ctx.fillStyle = "#fff6e2";
+  ctx.font = 'italic 38px "Noto Serif", Georgia, serif';
   ctx.fillText("Mikołaj", W / 2 + 230, 574);
 
-  ctx.strokeStyle = "rgba(157, 180, 199, 0.7)";
+  ctx.strokeStyle = "rgba(240, 212, 150, 0.6)";
   ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.moveTo(W / 2 + 110, 592);
   ctx.lineTo(W / 2 + 350, 592);
   ctx.stroke();
 
-  ctx.fillStyle = "#9db4c7";
-  ctx.font = "400 15px ui-monospace, monospace";
+  ctx.fillStyle = "#d5e0cd";
+  ctx.font = "400 16px system-ui, sans-serif";
   ctx.fillText("podpis Świętego", W / 2 + 230, 616);
 }
 
@@ -178,7 +178,11 @@ export function diplomaScene(): Scene {
           const url = URL.createObjectURL(blob);
           const link = document.createElement("a");
           link.href = url;
-          link.download = `dyplom-${name.toLowerCase().replace(/[^a-z0-9]+/gi, "-")}.png`;
+          const fileName = name
+            .toLowerCase()
+            .replace(/[^\p{L}\p{N}]+/gu, "-")
+            .replace(/^-|-$/g, "");
+          link.download = fileName ? `dyplom-${fileName}.png` : "dyplom.png";
           link.click();
           window.setTimeout(() => URL.revokeObjectURL(url), 1000);
         }, "image/png");
@@ -201,13 +205,7 @@ export function diplomaScene(): Scene {
       link.rel = "noopener noreferrer";
       school.append(link);
 
-      screen.append(
-        el("span", "kicker", "Dyplom gotowy"),
-        wrap,
-        center,
-        school,
-        el("p", "credit", T.credit),
-      );
+      screen.append(el("h1", "", "Twój dyplom"), wrap, center, school);
       root.append(screen);
     },
   };

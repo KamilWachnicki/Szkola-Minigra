@@ -4,7 +4,6 @@ export const SCHOOL_URL = "https://www.zstkolbuszowa.pl/KIERUNKI/TECHNIK_PROGRAM
 
 export const T = {
   brand: "MikołajSoft",
-  version: "v2.0",
   rage: "Wściekłość Świętego",
   muteOn: "Włącz dźwięk",
   muteOff: "Wycisz dźwięk",
@@ -17,10 +16,10 @@ export const T = {
   coffee: "Kawa! −15 wściekłości",
   meme: "Tarcza na jeden błąd!",
   schoolLabel: "Chcesz robić to naprawdę? Technik programista",
-  schoolCta: "Zobacz kierunek technik programista →",
+  schoolCta: "Zobacz kierunek technik programista",
   download: "Pobierz dyplom jako PNG",
   replay: "Zagraj jeszcze raz",
   nameLabel: "Wpisz imię na dyplomie (max. 20 znaków)",
   namePlaceholder: "np. Zosia",
-  credit: "Muzyka: Kevin MacLeod – „Jingle Bells” (CC BY 4.0)",
+  credit: "„Jingle Bells” · Kevin MacLeod",
 };

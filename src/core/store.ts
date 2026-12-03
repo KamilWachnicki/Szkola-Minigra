@@ -11,7 +11,7 @@ function freshState(): GameState {
     bonuses: 0,
     streak: 0,
     bestStreak: 0,
-    muted: true,
+    muted: false,
     name: "",
   };
 }
@@ -43,6 +43,6 @@ export function addRage(delta: number): void {
 }
 
 export function resetRun(): void {
-  state = freshState();
+  state = { ...freshState(), muted: state.muted };
   listeners.forEach((fn) => fn());
 }

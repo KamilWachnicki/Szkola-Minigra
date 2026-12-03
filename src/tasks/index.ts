@@ -154,7 +154,7 @@ export const tasks: Task[] = [
     kind: "search",
     santa:
       "Renifery potrzebują hasła do systemu lotów, ale ktoś chyba zapisał je w złym miejscu. Otwórz pliki po kolei i sprawdź, co jest w środku.",
-    prompt: "Kliknij plik po lewej stronie, żeby zobaczyć jego zawartość.",
+    prompt: "Wybierz plik z listy, żeby zobaczyć jego zawartość.",
     codeTitle: "folder-projektu/",
     code: ["$ ls -la", "config.ts   notatki.txt   .env   .gitignore"],
     files: [
@@ -181,7 +181,8 @@ export const tasks: Task[] = [
       {
         name: ".gitignore",
         content: ["# Pliki pomijane przy wysyłaniu kodu do internetu", "node_modules/", ".env"],
-        reaction: "Dobry trop! .gitignore pilnuje, żeby plik .env nigdy nie wyciekł do sieci.",
+        reaction:
+          "Dobry trop! .gitignore pomaga zapobiec przypadkowemu dodaniu pliku .env do repozytorium.",
       },
     ],
     question: "Znalazłeś tajne hasło zapisane wprost w pliku z kodem. Co robisz?",
@@ -195,10 +196,10 @@ export const tasks: Task[] = [
       },
       {
         id: "env",
-        label: "Przenoszę hasło do ukrytego pliku .env (poza kodem programu)",
+        label: "Zmieniam ujawnione hasło i trzymam nowe w pliku .env poza repozytorium",
         correct: true,
         rage: 0,
-        reaction: "Dokładnie! Hasła trzyma się osobno, nigdy w samym kodzie.",
+        reaction: "Dokładnie! Ujawnione hasło trzeba zmienić, a nowe przechowywać poza kodem.",
       },
       {
         id: "1234",
@@ -216,7 +217,7 @@ export const tasks: Task[] = [
       },
     ],
     funFact:
-      "Hasła trzyma się w specjalnych plikach konfiguracyjnych (.env), których nie wysyła się razem z kodem. To podstawowa zasada bezpieczeństwa.",
+      "Ujawnione hasło należy unieważnić. W lokalnym projekcie nowe hasło można trzymać w pliku .env, który nie trafia do repozytorium.",
   },
   {
     id: "petla",
@@ -372,6 +373,7 @@ export const tasks: Task[] = [
       { id: "deploy", label: "npm run deploy  (wyślij program na sanie)" },
       { id: "test", label: "npm test  (sprawdź, czy wszystko działa)" },
     ],
+    correctOrder: ["add", "commit", "test", "deploy"],
     funFact:
       "Najpierw zapis zmian, potem testy, a na końcu wysłanie programu. Ta kolejność ratuje Święta — i każdy zwykły dzień w pracy programisty.",
   },

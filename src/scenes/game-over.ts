@@ -1,3 +1,4 @@
+import { gameOverSound } from "../audio/sfx";
 import { navigate, type Scene } from "../core/scene";
 import { state, update } from "../core/store";
 import { tasks } from "../tasks";
@@ -10,9 +11,9 @@ export function gameOverScene(): Scene {
   return {
     mount(root) {
       const task = tasks[state.taskIndex];
-      const screen = el("section", "bsod");
+      const screen = el("section", "screen bsod");
       const sad = svgIcon("crash", "sad-ico");
-      const title = el("h1", "", "BLUE SCREEN OF CHRISTMAS");
+      const title = el("h1", "", "Sanie wstrzymane");
       const msg = el("p", "", "Wściekłość Świętego osiągnęła 100%. Prezenty wstrzymane.");
       const err = el("pre", "");
       err.textContent = [
@@ -36,6 +37,7 @@ export function gameOverScene(): Scene {
       center.append(retry);
       screen.append(sad, title, msg, err, center);
       root.append(screen);
+      gameOverSound();
     },
   };
 }

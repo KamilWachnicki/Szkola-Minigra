@@ -26,13 +26,14 @@ export function taskScene(index: number): Scene {
       let over = false;
 
       const screen = el("section", "screen task");
+      screen.classList.toggle("task-simple", task.kind === "choice" || task.kind === "fill-gap");
       screen.innerHTML = `
-        <ol class="stepper" aria-label="Postęp zadań"></ol>
+        <div class="task-progress">
+          <span class="kicker"></span>
+          <ol class="stepper" aria-label="Postęp zadań"></ol>
+        </div>
         <div class="task-head">
-          <div>
-            <span class="kicker"></span>
-            <h1></h1>
-          </div>
+          <h1></h1>
           <div class="art" aria-hidden="true"></div>
         </div>
         <div class="dialog-slot"></div>
@@ -48,8 +49,14 @@ export function taskScene(index: number): Scene {
       tasks.forEach((_, i) => {
         const step = el("li", "step");
         if (i < index) step.classList.add("done");
-        else if (i === index) step.classList.add("current");
-        step.textContent = String(i + 1);
+        else if (i === index) {
+          step.classList.add("current");
+          step.setAttribute("aria-current", "step");
+        }
+        step.setAttribute("aria-label", `Zadanie ${i + 1}${i < index ? " ukończone" : ""}`);
+        const bulb = el("span", "step-bulb");
+        bulb.setAttribute("aria-hidden", "true");
+        step.append(bulb);
         stepper.append(step);
       });
       screen.querySelector(".kicker")!.textContent = T.taskCounter(index + 1, tasks.length);
@@ -137,18 +144,21 @@ export function taskScene(index: number): Scene {
         penalize(opt.rage, opt.reaction);
       };
 
-      const renderOptions = (options: Option[], onCorrect: () => void): void => {
+      const renderOptions = (options: Option[], onCorrect: (option: Option) => void): void => {
         const wrap = el("div", "options");
-        options.forEach((opt) => {
-          const node = button(opt.label, "btn option");
-          node.addEventListener("click", () => pick(opt, node, onCorrect));
+        options.forEach((opt, optionIndex) => {
+          const node = button("", "btn option");
+          const key = el("span", "option-key", String.fromCharCode(65 + optionIndex));
+          key.setAttribute("aria-hidden", "true");
+          node.append(key, el("span", "option-label", opt.label));
+          node.addEventListener("click", () => pick(opt, node, () => onCorrect(opt)));
           wrap.append(node);
         });
         interact.append(wrap);
       };
 
       if (task.kind === "choice" || task.kind === "fill-gap") {
-        renderOptions(task.options, () => complete("Dobrze! Mikołaj kiwa głową. To dobry znak."));
+        renderOptions(task.options, (option) => complete(option.reaction));
       }
 
       if (task.kind === "sort") {
@@ -208,9 +218,7 @@ export function taskScene(index: number): Scene {
           const question = el("div", "question");
           question.append(el("p", "prompt", task.question));
           interact.append(question);
-          renderOptions(task.options, () =>
-            complete("Hasło bezpieczne. Mikołaj wreszcie przestał dzwonić."),
-          );
+          renderOptions(task.options, (option) => complete(option.reaction));
         };
         task.files.forEach((file) => {
           const node = button(file.name, "btn file");
@@ -241,21 +249,29 @@ export function taskScene(index: number): Scene {
       if (task.kind === "order") {
         const picked: string[] = [];
         const sequence = el("ol", "sequence");
+        sequence.setAttribute("aria-label", "Wybrana kolejność");
         const cards = el("div", "cards");
+        const orderPanel = el("div", "order-panel");
+        const clear = button("Wyczyść kolejność", "btn clear-order", () => {
+          resetOrder();
+        });
+        clear.disabled = true;
+        const resetOrder = (): void => {
+          picked.length = 0;
+          sequence.replaceChildren();
+          cards.querySelectorAll("button").forEach((node) => (node.disabled = false));
+          clear.disabled = true;
+        };
         const checkOrder = (): void => {
-          const correct = task.cards.map((card) => card.id);
-          if (picked.every((id, i) => id === correct[i])) {
+          if (done || over) return;
+          if (picked.every((id, i) => id === task.correctOrder[i])) {
             bumpStreak();
             good();
             complete("Hotfix wdrożony. Prezenty lecą. Mikołaj płacze ze szczęścia.");
             return;
           }
-          bad();
-          update({ mistakes: state.mistakes + 1, streak: 0 });
-          addRage(20);
-          setFeedback("Zła kolejność. System wysłał prezenty... do zeszłego roku.", "bad");
-          over = true;
-          later(() => navigate(gameOverScene()), 1400);
+          penalize(20, "Zła kolejność. Ułóż kroki jeszcze raz, zanim wystartują sanie.");
+          if (!over) resetOrder();
         };
         task.cards.forEach((card) => {
           const node = button(card.label, "btn card");
@@ -265,12 +281,14 @@ export function taskScene(index: number): Scene {
             node.disabled = true;
             picked.push(card.id);
             sequence.append(el("li", "", card.label));
-            if (picked.length === task.cards.length) later(checkOrder, 400);
+            clear.disabled = picked.length === task.cards.length;
+            if (clear.disabled) checkOrder();
           });
           cards.append(node);
         });
+        orderPanel.append(el("p", "order-label", "Twoja kolejność"), sequence, clear);
         const grid = el("div", "order-grid");
-        grid.append(cards, sequence);
+        grid.append(cards, orderPanel);
         interact.append(grid);
       }
 

@@ -1,10 +1,11 @@
 import "./styles/main.css";
-import { click, toggleMusic } from "./audio/sfx";
+import { click, syncAudio } from "./audio/sfx";
 import { initSceneManager, navigate } from "./core/scene";
 import { state, subscribe, update } from "./core/store";
 import { T } from "./data/texts.pl";
 import { introScene } from "./scenes/intro";
 import { svgIcon } from "./ui/icons";
+import { mountLights } from "./ui/lights";
 import { mountRageBar } from "./ui/rage-bar";
 import { mountSnow } from "./ui/snow";
 
@@ -14,46 +15,58 @@ if (!app) throw new Error("Brak elementu #app");
 app.innerHTML = `
   <canvas class="snow-canvas" aria-hidden="true"></canvas>
   <header class="topbar">
-    <span class="brand"></span>
-    <div id="rage-slot"></div>
-    <button id="mute-btn" class="icon-btn" type="button"></button>
+    <div class="topbar-inner">
+      <span class="brand"></span>
+      <div id="rage-slot"></div>
+      <button id="mute-btn" class="icon-btn" type="button"></button>
+    </div>
     <div class="lights" aria-hidden="true"></div>
   </header>
   <main id="scene"></main>
+  <footer class="footer">
+    <span class="offline"></span>
+    <span class="credit"></span>
+  </footer>
 `;
 
 const brand = app.querySelector<HTMLElement>(".brand")!;
-brand.append(
-  svgIcon("brandTree", "ico brand-ico"),
-  document.createTextNode(`${T.brand} `),
-  (() => {
-    const s = document.createElement("small");
-    s.textContent = T.version;
-    return s;
-  })(),
-);
+brand.append(svgIcon("brandTree", "brand-ico"), document.createTextNode(T.brand));
 
 const muteBtn = app.querySelector<HTMLButtonElement>("#mute-btn")!;
 const renderMute = (): void => {
-  muteBtn.replaceChildren(svgIcon(state.muted ? "soundOff" : "soundOn", "ico"));
+  muteBtn.replaceChildren(
+    svgIcon(state.muted ? "soundOff" : "soundOn", "ico ico-sm"),
+    document.createTextNode(state.muted ? "Dźwięk wyłączony" : "Dźwięk włączony"),
+  );
   muteBtn.title = state.muted ? T.muteOn : T.muteOff;
   muteBtn.setAttribute("aria-label", state.muted ? T.muteOn : T.muteOff);
 };
 muteBtn.addEventListener("click", () => {
   update({ muted: !state.muted });
-  toggleMusic();
+  syncAudio();
   click();
 });
-subscribe(renderMute);
+let muted = state.muted;
+subscribe(() => {
+  if (state.muted === muted) return;
+  muted = state.muted;
+  renderMute();
+});
 renderMute();
+syncAudio();
+app.addEventListener("click", syncAudio, { once: true });
 
-const lights = app.querySelector<HTMLElement>(".lights")!;
-const bulbColors = ["red", "gold", "green", "ice"] as const;
-for (let i = 0; i < 24; i += 1) {
-  const bulb = document.createElement("span");
-  bulb.className = `bulb bulb-${bulbColors[i % bulbColors.length]}`;
-  lights.append(bulb);
-}
+mountLights(app.querySelector<HTMLElement>(".lights")!);
+
+app
+  .querySelector(".offline")!
+  .append(svgIcon("offline", "ico ico-sm"), document.createTextNode("Działa offline"));
+const license = document.createElement("a");
+license.href = "https://creativecommons.org/licenses/by/4.0/";
+license.target = "_blank";
+license.rel = "noopener noreferrer";
+license.textContent = "CC BY 4.0";
+app.querySelector(".credit")!.append(document.createTextNode(`${T.credit} · `), license);
 
 mountSnow(app.querySelector<HTMLCanvasElement>(".snow-canvas")!);
 mountRageBar(app.querySelector<HTMLElement>("#rage-slot")!);

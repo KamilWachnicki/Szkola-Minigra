@@ -1,13 +1,19 @@
+import jingleBells from "../assets/jingle-bells.mp3";
 import { state } from "../core/store";
 
-let ctx: AudioContext | null = null;
+let effects: { context: AudioContext; master: GainNode } | null = null;
 let music: HTMLAudioElement | null = null;
 
-function audio(): AudioContext | null {
+function audio() {
   if (state.muted) return null;
-  if (!ctx) ctx = new AudioContext();
-  if (ctx.state === "suspended") void ctx.resume();
-  return ctx;
+  if (!effects) {
+    const context = new AudioContext();
+    const master = context.createGain();
+    master.connect(context.destination);
+    effects = { context, master };
+  }
+  if (effects.context.state === "suspended") void effects.context.resume().catch(() => {});
+  return effects;
 }
 
 function tone(
@@ -17,8 +23,9 @@ function tone(
   delay = 0,
   volume = 0.04,
 ): void {
-  const ac = audio();
-  if (!ac) return;
+  const output = audio();
+  if (!output) return;
+  const { context: ac, master } = output;
   const osc = ac.createOscillator();
   const gain = ac.createGain();
   const start = ac.currentTime + delay;
@@ -26,7 +33,7 @@ function tone(
   osc.frequency.setValueAtTime(freq, start);
   gain.gain.setValueAtTime(volume, start);
   gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
-  osc.connect(gain).connect(ac.destination);
+  osc.connect(gain).connect(master);
   osc.start(start);
   osc.stop(start + duration);
 }
@@ -55,17 +62,25 @@ export function jingle(): void {
   [523, 659, 784, 1047].forEach((freq, index) => tone(freq, 0.18, "triangle", index * 0.14, 0.05));
 }
 
-export function toggleMusic(): void {
+export function gameOverSound(): void {
+  tone(392, 0.28, "triangle", 0, 0.12);
+  tone(311, 0.3, "triangle", 0.16, 0.12);
+  tone(233, 0.48, "triangle", 0.33, 0.14);
+  tone(117, 0.55, "sine", 0.33, 0.1);
+}
+
+export function syncAudio(): void {
+  if (effects) effects.master.gain.value = state.muted ? 0 : 1;
   if (state.muted) {
     music?.pause();
     return;
   }
   if (!music) {
-    music = new Audio("./audio/jingle-bells.mp3");
+    music = new Audio(jingleBells);
     music.loop = true;
     music.volume = 0.35;
   }
   void music.play().catch(() => {
-    // Autoplay blocked: music starts on the next click that unmutes.
+    // When autoplay is blocked, the first click retries playback.
   });
 }
